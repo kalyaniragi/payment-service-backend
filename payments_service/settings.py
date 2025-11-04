@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
-
+import  os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -74,16 +74,16 @@ WSGI_APPLICATION = 'payments_service.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+import dj_database_url
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'payments_db',
-        'USER': 'root',
-        'PASSWORD':'@5m5g9jkb@',
-        'HOST': 'localhost',
-        'PORT':'3306',
-    }
+    'default': dj_database_url.config(
+        default=f"mysql://{os.environ.get('root')}:{os.environ.get('IcYaPSytogeHUZhmSDZIBYThGpCiOhXg')}@{os.environ.get('mysql.railway.internal')}:{os.environ.get('3306')}/{os.environ.get('railway')}",
+        conn_max_age=600
+    )
 }
+
+
 
 
 # Password validation
